@@ -1,6 +1,6 @@
 # QWEN.md — Хроники отряда (dnd-chrono-game)
 
-> **Актуально по состоянию на 2026-09-19.** Миграция на Vue 3 + Vite + TypeScript + Tailwind **завершена** (включая Фазу 8 — перенос в корень). **Завершён также рефакторинг ArturPage и AzaPage** (коммит `89ac073`) — монолиты 2272 + 2376 строк разнесены в main-обёртки (196 / 410 строк) + отдельные файлы глав (30 + 21). Audio-card Азы с sonata.mp3 вынесена в `src/components/AzaAudioCard.vue`, рендерится в `AzaChapter20` (глава «Валлаки») на исходной позиции.
+> **Актуально по состоянию на 2026-09-19.** Миграция на Vue 3 + Vite + TypeScript + Tailwind **завершена** (включая Фазу 8 — перенос в корень). Рефакторинг Artur/Aza/El на «main-обёртку + файлы глав» применён к Artur и Aza (коммит `89ac073`); для **Эла выбран другой формат — одна `ElMainPage.vue` с табличным layout (47 эпизодов)** (коммиты `14e850d`+`24a9881`). Тема Эла сейчас **плейсхолдер** (`sans-serif`, `minimal`, орнаменты пустые) — ждёт редизайна. Все картинки Эла переименованы в формат `Image<N>-<part>.png` (capital I). Audio-card Азы с sonata.mp3 вынесена в `src/components/AzaAudioCard.vue`, рендерится в `AzaChapter20` (глава «Валлаки») на исходной позиции.
 
 ## Обзор проекта
 
@@ -57,14 +57,15 @@ C:\Users\vk241\.github\dnd-chrono-game\
 ├── scripts/
 │   ├── copy-404.cjs                # Постбилд: генерирует dist/404.html (SPA fallback)
 │   ├── split-pages-by-chapter.cjs  # Сплиттер ArturPage/AzaPage → main + chapters (для ре-генерации)
-│   └── verify-chapter-balance.cjs  # Проверка баланса <div>/</div> во всех главах
+│   ├── verify-chapter-balance.cjs  # Проверка баланса <div>/</div> во всех главах
+│   └── rename-el-images.cjs        # Одноразовая утилита: переименование image<N>.<ext> → Image<N>-<part>.png
 │
 ├── public/                 # Копируется 1:1 в dist/
 │   ├── fonts/              # 4 шрифта (GreatVibes, Comforter, Agretta, ofont_ru_Corinthia)
 │   └── images/
 │       ├── artur/          # 16 файлов: 13 jpeg (русские имена с подчёркиваниями: 01_деревня.jpeg … 14_две_могилы.jpeg; 06_портрет_32_года удалён как сирота) + 3 Irena_*.jpg (Ирина в Валлаки)
 │       ├── aza/            # 16 jpg (1.jpg … 16.jpg) + UUID-артефакт 2DD617AE-…jpg
-│       ├── el/             # 63 файла (image1.jpeg … image63.jpeg, mix jpeg/png)
+│       ├── el/             # 57 файлов в формате Image<N>-<part>.png (Image1.png … Image47.png, Image9-rotate90.png, Image42-rotate90.png) + 14 частей для много-картиночных эпизодов (Image20-1/2/3, Image22-1/2/3, Image34-1/2/3, Image38-1..5)
 │       ├── irena/          # заглушка (персонаж не имеет иллюстраций)
 │       └── ziraela/        # 4 файла
 │
@@ -81,7 +82,7 @@ C:\Users\vk241\.github\dnd-chrono-game\
 │   │   ├── index.ts        # Theme type + getTheme(slug)
 │   │   ├── artur.ts        # parchment, "Ink Free..."
 │   │   ├── aza.ts          # gothic, "Corinthia"
-│   │   ├── el.ts           # book, "Comforter"
+│   │   ├── el.ts           # PLACEHOLDER: sans-serif / minimal / пустые орнаменты (ждёт редизайна)
 │   │   ├── irena.ts        # minimal (регистрация)
 │   │   ├── ziraela.ts      # forest, "Agretta"
 │   │   ├── barandur.ts     # minimal
@@ -108,7 +109,7 @@ C:\Users\vk241\.github\dnd-chrono-game\
 │   │   ├── HomePage.vue       # Список из characters.ts + статусы + цитата
 │   │   ├── ArturMainPage.vue  # Тонкая обёртка (~196 строк): импорты 30 ArturChapter*.vue + :deep()-стили
 │   │   ├── AzaMainPage.vue    # Тонкая обёртка (~410 строк): SVG torn-edge, header, divider, импорты 21 AzaChapter*.vue + audio-card через <AzaChapter20> + :deep()-стили
-│   │   ├── ElPage.vue         # 47 эпизодов + 58 иллюстраций (~719 строк, табличный layout; пока НЕ рефакторен)
+│   │   ├── ElMainPage.vue     # Табличный layout (~1240 строк): одна <table> с 47 <tr class="episode">; текст слева в .episode-text, картинки справа в .episode-images; стили + sans-serif override в <style scoped>; БЕЗ DiaryLayout-обёртки (тема-плейсхолдер не применяется)
 │   │   ├── ZiraelaPage.vue    # 9 <article class="entry"> + forest-silhouette SVG (~917 строк; пока НЕ рефакторен)
 │   │   ├── IrenaPage.vue      # «Эти страницы ещё не написаны...»
 │   │   ├── BarandurPage.vue   # «Эти страницы ещё не написаны...»
@@ -131,7 +132,7 @@ C:\Users\vk241\.github\dnd-chrono-game\
 |-----------------------|----------------------------|------------|--------------------|--------------------|
 | **Артур Могрейн**     | Паладин, бывший каратель   | `active`   | `artur` — `"Ink Free", "Segoe Print"...` · `parchment` · drop-cap `#2c2c2c` | `ArturMainPage.vue` (~**196** строк, тонкий рендер) + `src/pages/main/artur/ArturChapter1..30.vue` (30 страниц, ~28–439 строк каждая). Конвенция «двух рук» (Артур + Аза): классы `.strikethrough` (рука Артура) и `.aza-edit` / `.aza-voice` (рука Азы) — см. `diary-effects.css`. |
 | **Аза** (Пепельная Роза) | Бард, цыганка, рассказчица | `active`   | `aza` — `"Corinthia"` · `gothic` · drop-cap `#8b1e2b` · ♥ ♥ ♥ | `AzaMainPage.vue` (~**410** строк: SVG torn-edge + header + footer + `:deep()`-стили) + `src/pages/main/aza/AzaChapter1..21.vue` (21 глава по `<h2>`, ~17–813 строк). Audio-card с sonata.mp3 — отдельный компонент `src/components/AzaAudioCard.vue`, рендерится внутри `AzaChapter20` (глава «Валлаки») на исходной позиции. |
-| **Эл**                | Дроу, покинувшая подземье  | `active`   | `el` — `'Comforter'` · `book` · drop-cap `#2a1f14` | `ElPage.vue` (~**719** строк, 47 эпизодов + 58 иллюстраций, табличный layout) |
+| **Эл**                | Дроу, покинувшая подземье  | `active`   | `el` — **плейсхолдер** (`sans-serif` / `minimal` / орнаменты пустые) · drop-cap `#2a1f14` — ожидает редизайна | `ElMainPage.vue` (~**1240** строк, **одна** табличная страница): 47 `<tr class="episode">`, текст в `.episode-text`, картинки в `.episode-images`. Без `DiaryLayout`-обёртки; шрифт sans-serif задан локально (Cyrillic не ломается cursive из `App.vue`). Картинки: `Image<N>-<part>.png` (capital I, `.png`), 57 файлов в `public/images/el/` |
 | **Барандур**          | Дварф                      | `wip`      | `barandur` — `"Ink Free"...` · `minimal` | `BarandurPage.vue` (~46 строк, заглушка) |
 | **Малбрин**           | Дроу (светлая)             | `wip`      | `malbrin` — `"Ink Free"...` · `minimal` | `MalbrinPage.vue` (~46 строк, заглушка) |
 | **Ирина Колян**       | Дочь бургомистра           | `wip`      | `irena` — `"Ink Free"...` · `minimal` | `IrenaPage.vue` (~46 строк, заглушка; зарегистрирована в `characters.ts`, есть 3 фото в `public/images/artur/Irena_*.jpg` как diegetic-вставки) |
@@ -150,10 +151,10 @@ C:\Users\vk241\.github\dnd-chrono-game\
 | `AzaMainPage.vue`                  | 410  | SVG torn-edge + header + divider + `<article class="entry">` + `<AzaChapter1..21 />` + `<footer>` + scoped CSS с `:deep()` |
 | `src/pages/main/aza/AzaChapter1..21.vue`   | 17–813 | 21 глава по `<h2>`. AzaChapter20 (Валлаки) самый крупный — 813 строк (содержит `<AzaAudioCard />`); AzaChapter21 (У бургомистра) — 455 строк |
 | `src/components/AzaAudioCard.vue`  | ~95 | Интерактивная карточка с sonata.mp3 (логика `sonata`/`toggleSonata` + разметка + scoped CSS) |
+| `ElMainPage.vue`                   | ~1240 | Один файл = весь дневник Эла. Табличный layout (`.diary-table` с 47 `.episode`), `<style scoped>` со стилями таблицы + sans-serif override. Тексты эпизодов и ссылки на картинки редактируются прямо здесь |
 | `scripts/split-pages-by-chapter.cjs` | — | Сплиттер исходных `<slug>Page.vue` → main + chapters (для ре-генерации) |
 | `scripts/verify-chapter-balance.cjs` | — | Проверка баланса `<div>`/`</div>` во всех главах |
-
-ElPage и ZiraelaPage — кандидаты на следующий этап рефакторинга, **не приступать без явного согласования**.
+| `scripts/rename-el-images.cjs`      | ~170 | Одноразовый: `image<N>.<ext>` → `Image<N>-<part>.png` (capital I, `.png`, multi-part для много-картиночных эпизодов, rotate-подсказки сохраняются как `Image<N>-rotate<deg>.png`) |
 
 ## Стилистические конвенции
 
@@ -206,7 +207,9 @@ Vue `<style scoped>` добавляет к селектору `data-v-…`-ат�
 
 ### Соглашения по написанию Vue-страниц дневника
 
-1. **`<template>` оборачивает контент в `<DiaryLayout theme-key="<slug>">`** — он подставляет фон и тему.
+> **Исключение:** `ElMainPage.vue` следует **другому** паттерну (одна табличная страница, без `DiaryLayout`, без `useTheme`, со своими `<style scoped>` для таблицы и явным `font-family: sans-serif`). См. раздел «Эл — табличный формат» ниже.
+
+1. **`<template>` оборачивает контент в `<DiaryLayout theme-key="<slug>">`** — он подставляет фон и тему. Применяется к ArturMainPage, AzaMainPage, ZiraelaPage.
 2. **Main-страница содержит `<style scoped>` с `:deep()`** для селекторов, таргетящих элементы внутри дочерних глав (`ArturMainPage.vue`, `AzaMainPage.vue`). Прямые селекторы (`.divider`, `.audio-card`, `header`, `footer`, RouterLink) — без `:deep()`, они таргетят только элементы в шаблоне main-страницы.
 3. **Файлы глав (`ArturChapter*.vue`, `AzaChapter*.vue`)** — **без** `<style>`-блока; только `<template>`. Все стили глав живут в соответствующей main-странице через `:deep()`. Исключение: главы с собственной интерактивной логикой (например, `AzaChapter20` содержит `<AzaAudioCard />`) могут иметь `<script setup lang="ts">` для импорта компонента.
 4. **Шрифты** подключены глобально через `src/assets/styles/fonts.css` (`@font-face`); семейство доступно по CSS-переменной `--font-display`.
@@ -304,11 +307,11 @@ GitHub Pages не умеет в rewrite для SPA history-mode. Использ�
 - **Git-ignored:** `.qwen/` (рабочая область Qwen Code), `*.bak`, `node_modules/`, `dist/`, `.vite/`, `*.tsbuildinfo`, `.env*`.
 - **Связь персонажей:** Артур и Аза встретились первыми. Эл, Барандур, Малбрин и Зираэлла — часть того же отряда. В дневниках упоминаются друг друга.
 
-## Завершённый рефакторинг модулей дневников (2026-09-19, коммит `89ac073`)
+## Завершённый рефакторинг модулей дневников (2026-09-19)
 
-> ✅ **Завершено.** Подход «main-обёртка + файлы глав» применён к `ArturPage.vue` и `AzaPage.vue`. `ElPage` и `ZiraelaPage` — кандидаты на следующий этап, **не приступать без явного согласования**.
+> ✅ **Завершено в три цикла за один день.** Artur и Aza — формат «main-обёртка + файлы глав» (коммит `89ac073`). **Эл — другой выбор: одна `ElMainPage.vue` с табличным layout** (коммиты `14e850d`+`24a9881`).
 
-**Что сделано:**
+### Artur и Aza (коммит `89ac073`)
 
 - **Главы — отдельные Vue SFC**, импортируются в main-страницу. Гранулярность:
   - **Artur:** 1 глава = 1 `<div class="page">` (всего 30). Внутри ArturChapter21 (Валлаки) — 6 под-entries в одном файле.
@@ -317,14 +320,30 @@ GitHub Pages не умеет в rewrite для SPA history-mode. Использ�
   - `ArturMainPage.vue` (196 строк): `<article class="artur-diary">` + `<ArturChapter1..30 />` + `<RouterLink>`.
   - `AzaMainPage.vue` (410 строк): SVG-фильтр `torn-edge`, header, divider, `<article class="entry">` с 21 `<AzaChapter* />`, footer. Без audio-card (она внутри `<AzaChapter20 />`).
 - **CSS — `<style scoped>` с `:deep()`** в main-странице для селекторов, таргетящих элементы внутри глав (`.page`, `.entry`, `.entry-title`, `.sidebar-note`, `.margin-note`, `.shout`, `.image-caption`, `.prophecy-box`, `.gem-box`, `p`). Прямые селекторы (`header`, `.divider`, `.audio-card`, `.back`, `.entry` wrapper) — без `:deep()`, таргетят только прямых потомков main.
-- **Audio-card** (`src/components/AzaAudioCard.vue`, ~95 строк) — самодостаточный компонент: `<script setup>` (`sonata`/`sonataPlaying`/`toggleSonata`/`sonataUrl`) + `<template>` + scoped CSS. Импортируется в `AzaChapter20.vue` через `<script setup lang="ts">` и рендерится на исходной позиции (между теми же двумя параграфами, что в исходном `AzaPage.vue` строки 1138-1165).
-- **Скрипты** для будущих ре-генераций:
-  - `scripts/split-pages-by-chapter.cjs` — сплиттер по границам глав (hardcoded line ranges в исходных `<slug>Page.vue`).
-  - `scripts/verify-chapter-balance.cjs` — проверяет баланс `<div>`/`</div>` во всех 51 файле глав.
+- **Audio-card** (`src/components/AzaAudioCard.vue`, ~95 строк) — самодостаточный компонент: `<script setup>` (`sonata`/`sonataPlaying`/`toggleSonata`/`sonataUrl`) + `<template>` + scoped CSS. Импортируется в `AzaChapter20.vue` через `<script setup lang="ts">` и рендерится на исходной позиции.
 
-**Что НЕ в скоупе:**
-- Lazy-загрузка глав — сейчас все импорты static (`import ArturChapter1 from ...`), все главы грузятся в одном чанке с main-страницей. Для контентного сайта это приемлемо (пользователь читает все главы подряд). Если понадобится lazy — обернуть в `defineAsyncComponent` или dynamic `import()`.
-- ElPage и ZiraelaPage — пока не тронуты (719 и 917 строк, ниже порога).
-- Скрипт `extract-artur-data.cjs` (из старого Approach C) не создавался — мы пошли по другому пути.
+### Эл — табличный формат (коммиты `14e850d`+`24a9881`)
 
-**План-источник:** согласован в чате 2026-09-19; выполнен в том же коммите `89ac073`.
+Подход «main + главы» для Эла **не применён** — пользователь предпочёл **один файл `ElMainPage.vue`** с табличной вёрсткой. Причины:
+
+1. Текст дневника из `new_add_text/el/dnevnik1.docx.html` имеет 47 эпизодов с очень неравномерной длиной (1-119 параграфов). Разбиение на отдельные файлы глав добавило бы шум без выигрыша в навигации.
+2. Пользовательский стиль «текст слева — картинки справа» естественно ложится на `<table>` с двумя колонками.
+3. Файлы изображений (57 шт.) переименованы в `Image<N>-<part>.png` (capital I, всегда `.png`) — единая конвенция для ссылки.
+
+**Структура файла:**
+
+- `<table class="diary-table">` с `<tbody>`, в нём 47 `<tr class="episode">`.
+- Каждый `<tr>` содержит `<td class="episode-text">` (абзацы) + `<td class="episode-images">` (1+ `<img>`).
+- `<style scoped>` со стилями таблицы, цветом текста `#2a1f14`, и **явным `font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;`** для перебивки глобального Ink Free cursive из `App.vue` (Cyrillic в cursive ломается).
+- **Без `DiaryLayout`-обёртки** — `useTheme("el")` не вызывается, тема-плейсхолдер из `src/themes/el.ts` не применяется к странице.
+
+**Что НЕ в скоупе (на сейчас):**
+- **Тема Эла** — плейсхолдер (`palette: {}`, `sans-serif`, `background: 'minimal'`, орнаменты пустые). Файл `src/themes/el.ts` оставлен минимально валидным, чтобы `Record<ThemeKey, Theme>` в `themes/index.ts` типизировался. При редизайне — заменить содержимое in-place.
+- Lazy-загрузка — не нужна, пользователь читает всё подряд.
+- ZiraelaPage — пока не тронут (917 строк, ниже порога).
+
+**Скрипты:**
+- `scripts/split-pages-by-chapter.cjs` — Artur + Aza, hardcoded line ranges (legacy)
+- `scripts/rename-el-images.cjs` — одноразовый, переименовал все image-файлы Эла за один прогон
+
+**План-источник:** согласован в чате 2026-09-19 в три итерации (20-chapter plan → сброс на blank → табличный single-file).
