@@ -1,9 +1,36 @@
+<script setup lang="ts">
+import DiaryLayout from '@/components/DiaryLayout.vue'
+</script>
+
 <template>
-  <div class="diary">
-    <table class="diary-table">
-      <tbody>
-        <!-- ─── Эпизод 1 (пример записи) ────────────────────────────── -->
-        <tr class="episode">
+  <DiaryLayout theme-key="el">
+    <div class="diary">
+      <header class="diary-header">
+        <div class="diary-header__corner diary-header__corner--tl" aria-hidden="true"></div>
+        <div class="diary-header__corner diary-header__corner--tr" aria-hidden="true"></div>
+        <p class="diary-header__sig">
+          <span class="diary-header__sig-mark">◆</span>
+          ДНЕВНИК
+          <span class="diary-header__sig-mark">◆</span>
+        </p>
+        <h1 class="diary-header__title">Эл</h1>
+        <p class="diary-header__sub">
+          <em>дроу · вор · бежавшая из подземья</em>
+        </p>
+        <p class="diary-header__count">
+          <span class="diary-header__count-num">48</span>
+          <span class="diary-header__count-lbl">записей</span>
+        </p>
+        <div class="diary-header__divider" aria-hidden="true">
+          <span class="diary-header__divider-line"></span>
+          <span class="diary-header__divider-glyph">◆</span>
+          <span class="diary-header__divider-line"></span>
+        </div>
+      </header>
+
+      <table class="diary-table">
+        <tbody>
+<tr class="episode">
           <td class="episode-text">
             У меня снова ничего не вышло. Сколько бы я ни старалась, результата
             так и нет. Мать была в ярости, кричала, что я ничтожество и
@@ -1101,111 +1128,379 @@
           </td>
         </tr>
 
-        <!-- ─── Сюда добавляйте новые эпизоды копированием <tr> выше ── -->
-      </tbody>
-    </table>
+        </tbody>
+      </table>
 
-    <p class="back">
-      <a href="/">← Вернуться к меню</a>
-    </p>
-  </div>
+      <footer class="diary-footer">
+        <div class="diary-footer__divider" aria-hidden="true">
+          <span class="diary-footer__divider-line"></span>
+          <span class="diary-footer__divider-glyph">◆</span>
+          <span class="diary-footer__divider-line"></span>
+        </div>
+        <p class="diary-footer__mark">
+          <em>записи обрываются... баровия всё ещё держит</em>
+        </p>
+        <p class="diary-footer__back">
+          <a href="/" class="diary-footer__back-link">← вернуться к меню</a>
+        </p>
+      </footer>
+    </div>
+  </DiaryLayout>
 </template>
 
 <style scoped>
+/* ============================================================
+   Drow Noir — тёмная фиолетовая тема дневника Эла
+   ============================================================ */
+
 /* === Корневой контейнер === */
 .diary {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-  /* Шрифты убраны: El рендерится system sans-serif, чтобы перебить
-     глобальный cursive из App.vue ("Ink Free", ...). Для кириллицы
-     cursive ломает читаемость. */
+  position: relative;
+  /* Шрифт — из темы через CSS-переменную --font-display (ElComforter →
+     ElGreatVibes → Cormorant SC → cursive). Если ни один не загрузился,
+     fallback на system-ui / sans-serif — без ломки читаемости. */
   font-family:
+    var(--font-display, "ElComforter"),
+    "ElComforter",
+    "ElGreatVibes",
+    "Cormorant SC",
+    cursive,
     system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
     sans-serif;
-  color: #2a1f14;
+  color: #e8e0ff;
+  line-height: 1.7;
+  font-size: 0.96rem;
 }
 
-/* === Таблица дневника: две колонки, текст слева, картинки справа === */
+/* === Заголовок дневника === */
+.diary-header {
+  position: relative;
+  text-align: center;
+  padding: 1.5rem 0 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(155, 92, 255, 0.25);
+}
+
+.diary-header__corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: #9b5cff;
+  border-style: solid;
+  opacity: 0.65;
+}
+.diary-header__corner--tl {
+  top: 0;
+  left: 1rem;
+  border-width: 1px 0 0 1px;
+}
+.diary-header__corner--tr {
+  top: 0;
+  right: 1rem;
+  border-width: 1px 1px 0 0;
+}
+
+.diary-header__sig {
+  margin: 0 0 0.5rem;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: #9b5cff;
+}
+.diary-header__sig-mark {
+  display: inline-block;
+  margin: 0 0.6em;
+  color: #5e3aa8;
+  font-size: 0.7em;
+}
+
+.diary-header__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display, "Cormorant SC"), serif;
+  font-size: 3.4rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c8a8ff;
+  text-shadow:
+    0 0 20px rgba(155, 92, 255, 0.45),
+    0 0 40px rgba(155, 92, 255, 0.18);
+}
+
+.diary-header__sub {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: #9a8cb8;
+  letter-spacing: 0.05em;
+}
+
+.diary-header__count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  margin: 0;
+  padding: 0.35em 1.1em;
+  border: 1px solid rgba(155, 92, 255, 0.4);
+  border-radius: 1px;
+  background: rgba(21, 16, 31, 0.6);
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 0.82rem;
+  color: #c8a8ff;
+}
+.diary-header__count-num {
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #e8e0ff;
+}
+.diary-header__count-lbl {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75em;
+  color: #9a8cb8;
+}
+
+.diary-header__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+.diary-header__divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(155, 92, 255, 0.4),
+    transparent
+  );
+}
+.diary-header__divider-glyph {
+  color: #5e3aa8;
+  font-size: 0.6em;
+}
+
+/* === Таблица дневника === */
 .diary-table {
   width: 100%;
-  border-collapse: collapse;
-  border-spacing: 0;
-  table-layout: fixed; /* фиксированные ширины колонок */
+  border-collapse: separate;
+  border-spacing: 1.2rem 0;
+  table-layout: fixed;
 }
 
 .episode {
   vertical-align: top;
+  counter-increment: episode;
+  position: relative;
+  /* clip-path создаёт скошенные углы карточки эпизода */
 }
 
-.episode + .episode {
-  border-top: 1px dashed rgba(122, 90, 58, 0.25); /* разделитель между записями */
-}
-
-/* === Левая колонка: текст === */
 .episode-text {
-  width: 62%;
-  padding: 1.5rem 2rem 1.5rem 0.5rem;
+  position: relative;
+  width: 58%;
+  padding: 1.4rem 1.6rem 1.4rem 1.5rem;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 16, 31, 0.92),
+    rgba(15, 11, 24, 0.92)
+  );
+  border: 1px solid #2a1d44;
+  border-left: 3px solid #9b5cff;
   text-align: justify;
-  line-height: 1.75;
+  color: #e8e0ff;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
 }
 
-.episode-text p {
-  margin: 0 0 0.8em;
-  text-indent: 1.2em;
+/* Маркер номера эпизода — псевдоэлемент на episode-text */
+.episode-text::before {
+  content: "◆ " counter(episode, decimal-leading-zero);
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #9b5cff;
+  text-transform: uppercase;
+  padding: 0.2em 0.7em 0.2em 0;
+  border-bottom: 1px solid rgba(155, 92, 255, 0.4);
 }
 
-.episode-text p:last-child {
-  margin-bottom: 0;
+/* Drop-cap на первой букве первого параграфа каждого эпизода */
+.episode-text::first-letter {
+  font-family: var(--font-display, "Cormorant SC"), serif;
+  font-size: 3.2em;
+  float: left;
+  line-height: 0.9;
+  color: #c8a8ff;
+  padding: 0.05em 0.15em 0 0;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(155, 92, 255, 0.5);
+}
+
+/* Разделитель между эпизодами */
+.episode + .episode {
+  margin-top: 2.5rem;
 }
 
 /* === Правая колонка: картинки === */
 .episode-images {
-  width: 38%;
-  padding: 1.5rem 0.5rem 1.5rem 1.5rem;
-  border-left: 1px solid rgba(122, 90, 58, 0.2);
+  width: 42%;
+  padding: 1.4rem 1.2rem 1.4rem 1rem;
+  vertical-align: top;
 }
 
+.episode-images:empty {
+  display: none;
+}
+
+/* Каждая картинка — как «прикреплённый файл» с фиолетовым свечением
+   и тонировкой через mix-blend-mode: screen для придания фиолетового оттенка */
 .episode-images img {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 0.75rem;
-  border-radius: 2px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  margin-bottom: 0.8rem;
+  border: 1px solid #2a1d44;
+  background: #15101f;
+  padding: 6px;
+  box-shadow:
+    0 0 0 1px rgba(155, 92, 255, 0.18),
+    0 0 24px rgba(155, 92, 255, 0.18),
+    0 4px 14px rgba(0, 0, 0, 0.6);
+  filter: grayscale(1) contrast(1.08) brightness(1.05);
+  mix-blend-mode: screen;
+  transition: filter 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+  cursor: zoom-in;
 }
 
 .episode-images img:last-child {
   margin-bottom: 0;
 }
 
-.episode-images:empty {
-  border-left: none; /* нет картинки — нет и разделителя */
+.episode-images img:hover {
+  filter: grayscale(1) contrast(1.15) brightness(1.1);
+  box-shadow:
+    0 0 0 1px rgba(200, 168, 255, 0.5),
+    0 0 32px rgba(200, 168, 255, 0.4),
+    0 6px 18px rgba(0, 0, 0, 0.7);
+  transform: translateY(-2px);
 }
 
-/* === Ссылка «назад» === */
-.back {
-  margin-top: 2.5rem;
+/* Контейнер для фиолетового «основания» под картинкой
+   (нужен, чтобы mix-blend-mode: screen давал красивый фиолетовый тон
+   на белых областях эскизов) */
+.episode-images {
+  position: relative;
+}
+
+.episode-images::before {
+  content: "";
+  position: absolute;
+  inset: 1.4rem 1.2rem 1.4rem 1rem;
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(155, 92, 255, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 70% 70%,
+      rgba(94, 58, 168, 0.15),
+      transparent 65%
+    ),
+    #15101f;
+  z-index: -1;
+  border: 1px solid transparent;
+}
+
+/* === Подвал дневника === */
+.diary-footer {
+  margin-top: 3.5rem;
   text-align: center;
-  font-size: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(155, 92, 255, 0.2);
 }
 
-.back a {
-  color: #7a5a3a;
+.diary-footer__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+.diary-footer__divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(155, 92, 255, 0.35),
+    transparent
+  );
+}
+.diary-footer__divider-glyph {
+  color: #5e3aa8;
+  font-size: 0.6em;
+}
+
+.diary-footer__mark {
+  margin: 0 0 1.5rem;
+  font-style: italic;
+  color: #9a8cb8;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+}
+
+.diary-footer__back {
+  margin: 0;
+}
+
+.diary-footer__back-link {
+  display: inline-block;
+  padding: 0.55em 1.4em;
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c8a8ff;
   text-decoration: none;
+  border: 1px solid rgba(155, 92, 255, 0.4);
+  background: rgba(21, 16, 31, 0.5);
+  transition: all 0.2s ease;
 }
 
-.back a:hover {
-  text-decoration: underline;
+.diary-footer__back-link:hover {
+  color: #08070d;
+  background: #c8a8ff;
+  border-color: #c8a8ff;
+  box-shadow: 0 0 20px rgba(200, 168, 255, 0.4);
+}
+
+/* === Counter init === */
+.diary-table {
+  counter-reset: episode;
 }
 
 /* === Мобильный адаптив: колонки складываются === */
 @media (max-width: 720px) {
-  .diary {
-    padding: 1rem 0.75rem;
+  .diary-header__title {
+    font-size: 2.4rem;
+    letter-spacing: 0.12em;
+  }
+  .diary-header__corner {
+    width: 18px;
+    height: 18px;
   }
   .diary-table,
   .diary-table tbody,
@@ -1215,18 +1510,24 @@
     width: 100%;
   }
   .episode + .episode {
-    border-top: 1px dashed rgba(122, 90, 58, 0.25);
-    margin-top: 1.5rem;
-    padding-top: 1.5rem;
+    margin-top: 2.8rem;
   }
   .episode-text {
     width: auto;
-    padding: 0 0.25rem 1rem;
+    padding: 1.2rem 1rem;
+    clip-path: none;
+    border-left-width: 2px;
+  }
+  .episode-text::before {
+    top: -1.6rem;
+    font-size: 0.7rem;
   }
   .episode-images {
     width: auto;
-    padding: 0 0.25rem 1rem;
-    border-left: none;
+    padding: 1.2rem 1rem 0;
+  }
+  .episode-images::before {
+    display: none;
   }
   .episode-images img {
     max-width: 320px;

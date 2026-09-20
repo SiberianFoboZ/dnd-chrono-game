@@ -7,10 +7,33 @@
   font-display: swap;
 }
 
-/* Шрифт Эла: Comforter */
+/* Старый Comforter (ofont_ru) оставлен для совместимости — заменён на новый ElComforter ниже.
+   Если не используется ни одной страницей, можно удалить. */
 @font-face {
   font-family: 'Comforter';
   src: url('/fonts/ofont_ru_Comforter.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Шрифт Эла: новый Comforter (2026-09-20, из new_add_text/el/Comforter/).
+   Используется как основной display-шрифт темы Эла — cursive с кириллицей,
+   но более «острый», чем Agretta, лучше ложится на Drow Noir. */
+@font-face {
+  font-family: 'ElComforter';
+  src: url('/fonts/ElComforter-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Шрифт Эла: новый GreatVibes (2026-09-20, из new_add_text/el/Great_Vibes/).
+   Декоративный cursive для drop-cap и заголовков эпизодов.
+   Отдельный font-family от Corinthia, чтобы случайно не подхватился на других страницах. */
+@font-face {
+  font-family: 'ElGreatVibes';
+  src: url('/fonts/ElGreatVibes-Regular.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;

@@ -1,6 +1,6 @@
 # QWEN.md — Хроники отряда (dnd-chrono-game)
 
-> **Актуально по состоянию на 2026-09-19.** Миграция на Vue 3 + Vite + TypeScript + Tailwind **завершена** (включая Фазу 8 — перенос в корень). Рефакторинг Artur/Aza/El на «main-обёртку + файлы глав» применён к Artur и Aza (коммит `89ac073`); для **Эла выбран другой формат — одна `ElMainPage.vue` с табличным layout (47 эпизодов)** (коммиты `14e850d`+`24a9881`). Тема Эла сейчас **плейсхолдер** (`sans-serif`, `minimal`, орнаменты пустые) — ждёт редизайна. Все картинки Эла переименованы в формат `Image<N>-<part>.png` (capital I). Audio-card Азы с sonata.mp3 вынесена в `src/components/AzaAudioCard.vue`, рендерится в `AzaChapter20` (глава «Валлаки») на исходной позиции.
+> **Актуально по состоянию на 2026-09-20.** Миграция на Vue 3 + Vite + TypeScript + Tailwind **завершена** (включая Фазу 8 — перенос в корень). Рефакторинг Artur/Aza/El на «main-обёртку + файлы глав» применён к Artur и Aza (коммит `89ac073`); для **Эла выбран другой формат — одна `ElMainPage.vue` с табличным layout (48 эпизодов)** (коммиты `14e850d`+`24a9881`). Тема Эла **реализована как «Drow Noir»** (фиолетово-индиго палитра, `DrowBackground`, IBM Plex Sans + Cormorant SC + JetBrains Mono через Google Fonts, фиолетовое свечение картинок через `mix-blend-mode: screen` + `filter: grayscale`, угловые карточки эпизодов через `clip-path`). Audio-card Азы с sonata.mp3 вынесена в `src/components/AzaAudioCard.vue`, рендерится в `AzaChapter20` (глава «Валлаки») на исходной позиции. **Правило: визуальную проверку всегда запрашивать у пользователя** — см. раздел «Рабочие правила» ниже.
 
 ## Обзор проекта
 
@@ -82,7 +82,7 @@ C:\Users\vk241\.github\dnd-chrono-game\
 │   │   ├── index.ts        # Theme type + getTheme(slug)
 │   │   ├── artur.ts        # parchment, "Ink Free..."
 │   │   ├── aza.ts          # gothic, "Corinthia"
-│   │   ├── el.ts           # PLACEHOLDER: sans-serif / minimal / пустые орнаменты (ждёт редизайна)
+│   │   ├── el.ts           # Drow Noir: фиолетово-индиго палитра, IBM Plex Sans body, background: "drow" → DrowBackground, display: "ElComforter" → "ElGreatVibes" → "Cormorant SC" → cursive
 │   │   ├── irena.ts        # minimal (регистрация)
 │   │   ├── ziraela.ts      # forest, "Agretta"
 │   │   ├── barandur.ts     # minimal
@@ -103,13 +103,14 @@ C:\Users\vk241\.github\dnd-chrono-game\
 │   │       ├── GothicBackground.vue      # тёмная готика + звёздная пыль
 │   │       ├── BookBackground.vue        # старая книга + пожелтение
 │   │       ├── ForestBackground.vue      # лес + луна + звёзды
+│   │       ├── DrowBackground.vue        # Drow Noir: многослойный фон подземья — градиент + 3 слоя мерцающих звёзд + 9 магических огоньков с пульсацией + 2 плавающих тумана + сталактиты сверху (SVG) + 2 паутины в углах (mix-blend-mode: screen) + магическая руна по центру + виньетка. Позиция `fixed` → покрывает весь viewport, не зависит от высоты контента.
 │   │       └── MinimalBackground.vue     # для заглушек
 │   │
 │   ├── pages/
 │   │   ├── HomePage.vue       # Список из characters.ts + статусы + цитата
 │   │   ├── ArturMainPage.vue  # Тонкая обёртка (~196 строк): импорты 30 ArturChapter*.vue + :deep()-стили
 │   │   ├── AzaMainPage.vue    # Тонкая обёртка (~410 строк): SVG torn-edge, header, divider, импорты 21 AzaChapter*.vue + audio-card через <AzaChapter20> + :deep()-стили
-│   │   ├── ElMainPage.vue     # Табличный layout (~1240 строк): одна <table> с 47 <tr class="episode">; текст слева в .episode-text, картинки справа в .episode-images; стили + sans-serif override в <style scoped>; БЕЗ DiaryLayout-обёртки (тема-плейсхолдер не применяется)
+│   │   ├── ElMainPage.vue     # Drow Noir, табличный layout: одна <table> с 48 <tr class="episode">; текст слева в .episode-text (clip-path угловые карточки + drop-cap + нумерация через CSS counter), картинки справа в .episode-images (mix-blend-mode: screen + filter: grayscale → фиолетовый тон); обёрнут в <DiaryLayout theme-key="el">; DrowBackground + угловые корнеры в header
 │   │   ├── ZiraelaPage.vue    # 9 <article class="entry"> + forest-silhouette SVG (~917 строк; пока НЕ рефакторен)
 │   │   ├── IrenaPage.vue      # «Эти страницы ещё не написаны...»
 │   │   ├── BarandurPage.vue   # «Эти страницы ещё не написаны...»
@@ -132,7 +133,7 @@ C:\Users\vk241\.github\dnd-chrono-game\
 |-----------------------|----------------------------|------------|--------------------|--------------------|
 | **Артур Могрейн**     | Паладин, бывший каратель   | `active`   | `artur` — `"Ink Free", "Segoe Print"...` · `parchment` · drop-cap `#2c2c2c` | `ArturMainPage.vue` (~**196** строк, тонкий рендер) + `src/pages/main/artur/ArturChapter1..30.vue` (30 страниц, ~28–439 строк каждая). Конвенция «двух рук» (Артур + Аза): классы `.strikethrough` (рука Артура) и `.aza-edit` / `.aza-voice` (рука Азы) — см. `diary-effects.css`. |
 | **Аза** (Пепельная Роза) | Бард, цыганка, рассказчица | `active`   | `aza` — `"Corinthia"` · `gothic` · drop-cap `#8b1e2b` · ♥ ♥ ♥ | `AzaMainPage.vue` (~**410** строк: SVG torn-edge + header + footer + `:deep()`-стили) + `src/pages/main/aza/AzaChapter1..21.vue` (21 глава по `<h2>`, ~17–813 строк). Audio-card с sonata.mp3 — отдельный компонент `src/components/AzaAudioCard.vue`, рендерится внутри `AzaChapter20` (глава «Валлаки») на исходной позиции. |
-| **Эл**                | Дроу, покинувшая подземье  | `active`   | `el` — **плейсхолдер** (`sans-serif` / `minimal` / орнаменты пустые) · drop-cap `#2a1f14` — ожидает редизайна | `ElMainPage.vue` (~**1240** строк, **одна** табличная страница): 47 `<tr class="episode">`, текст в `.episode-text`, картинки в `.episode-images`. Без `DiaryLayout`-обёртки; шрифт sans-serif задан локально (Cyrillic не ломается cursive из `App.vue`). Картинки: `Image<N>-<part>.png` (capital I, `.png`), 57 файлов в `public/images/el/` |
+| **Эл**                | Дроу, покинувшая подземье  | `active`   | `el` — **Drow Noir** · `background: "drow"` · drop-cap `#c8a8ff` · `◆` орнаменты · IBM Plex Sans body + **ElComforter** (display) + **ElGreatVibes** (drop-cap) + JetBrains Mono для нумерации | `ElMainPage.vue` (~**1535** строк, **одна** табличная страница): 48 `<tr class="episode">`, текст в `.episode-text` (clip-path угловые карточки + drop-cap ::first-letter + нумерация через CSS counter), картинки в `.episode-images` (`mix-blend-mode: screen` + `filter: grayscale` → фиолетовый тон на ч/б эскизах). Обернут в `<DiaryLayout theme-key="el">`, рендерит `DrowBackground.vue` (фиолетовый градиент + точечные «звёзды» + SVG-паутина). Шрифты: локальные `ElComforter-Regular.ttf` + `ElGreatVibes-Regular.ttf` (из `new_add_text/el/`) для декоративных элементов через `var(--font-display)`, Google Fonts Cormorant SC + IBM Plex Sans + JetBrains Mono (кириллица) — все с кириллицей. Картинки: `Image<N>-<part>.png` (capital I, `.png`), 57 файлов в `public/images/el/` |
 | **Барандур**          | Дварф                      | `wip`      | `barandur` — `"Ink Free"...` · `minimal` | `BarandurPage.vue` (~46 строк, заглушка) |
 | **Малбрин**           | Дроу (светлая)             | `wip`      | `malbrin` — `"Ink Free"...` · `minimal` | `MalbrinPage.vue` (~46 строк, заглушка) |
 | **Ирина Колян**       | Дочь бургомистра           | `wip`      | `irena` — `"Ink Free"...` · `minimal` | `IrenaPage.vue` (~46 строк, заглушка; зарегистрирована в `characters.ts`, есть 3 фото в `public/images/artur/Irena_*.jpg` как diegetic-вставки) |
@@ -207,18 +208,72 @@ Vue `<style scoped>` добавляет к селектору `data-v-…`-ат�
 
 ### Соглашения по написанию Vue-страниц дневника
 
-> **Исключение:** `ElMainPage.vue` следует **другому** паттерну (одна табличная страница, без `DiaryLayout`, без `useTheme`, со своими `<style scoped>` для таблицы и явным `font-family: sans-serif`). См. раздел «Эл — табличный формат» ниже.
+> **Исключение:** `ElMainPage.vue` следует **другому** паттерну — одна табличная страница с табличным layout. На 2026-09-20 добавлена полноценная Drow Noir-тема: обёрнут в `<DiaryLayout theme-key="el">`, рендерит `DrowBackground.vue`, IBM Plex Sans + Cormorant SC + JetBrains Mono, угловые карточки эпизодов, drop-cap, фиолетовая тонировка картинок. Подробности — в разделах «Эл — табличный формат» и «Персонажи и состояние дневников» ниже.
 
-1. **`<template>` оборачивает контент в `<DiaryLayout theme-key="<slug>">`** — он подставляет фон и тему. Применяется к ArturMainPage, AzaMainPage, ZiraelaPage.
+#### Фон страницы — через CSS-переменную `--color-bg`
+
+Глобальный `body` в `App.vue` берёт фон из темы:
+
+```css
+body {
+  background: var(--color-bg, var(--color-bgDeep, #f5f0e8));
+}
+```
+
+Логика:
+- Большинство тёмных тем (El: `bg: '#08070d'`, Aza: `bg: '#0e0a0a'`) определяют `bg` напрямую.
+- Ziraela определяет `bgDeep: '#050a08'` без `bg` — fallback на `bgDeep` даёт тёмный фон.
+- Artur/Barandur/Irena/Malbrin не имеют ни `bg`, ни `bgDeep` — fallback на светлый `#f5f0e8` (parchment), что совпадает с их parchment/minimal-фоном.
+
+`DiaryLayout.vue` дополнительно ставит `background: var(--color-bg, transparent)` на `.diary-layout`, чтобы при скролле (контент длиннее viewport) не было светлых полос с боков от карточки дневника. `DrowBackground`/`GothicBackground`/`ForestBackground` остаются декоративным слоем (звёзды, паутина) поверх этого фона.
+
+**Правило:** при добавлении новой темы указывать в `palette.bg` цвет фона страницы. Без этого body останется светлым и фон будет просвечивать мимо карточки.
+
+### Страховка от фонового «просвечивания» (наблюдение 2026-09-20)
+
+На странице `/el` пользователь заметил, что `.minimal-bg[data-v-XXX]` отрендерен в DOM и задаёт светлый `#f5f0e8` фон, хотя по `v-else-if` в `DiaryLayout.vue` MinimalBackground не должен рендериться на не-минимальной теме (там должен быть `DrowBackground`). Вероятная причина — рассинхрон HMR Vite после изменения `DiaryLayout.vue` (Vue не перезагружает корневой компонент при изменениях импортов в `<script setup>`).
+
+**Решение — двухуровневое:**
+
+1. **`DiaryLayout.vue` теперь использует computed-флаги** (`showParchment`, `showGothic`, `showBook`, `showForest`, `showDrow`, `showMinimal`) вместо `v-else` — логика рендеринга фонов явно перечислена, минимум двусмысленности.
+2. **`MinimalBackground.vue` ставит `data-intended-bg="true"`** (через `data-intended-bg` на `<MinimalBackground>` в DiaryLayout) — атрибут передаётся на корневой `<div class="minimal-bg">` через `inheritAttrs: false` + `v-bind="$attrs"`.
+3. **Глобальный CSS-override в `tailwind.css`:** `.minimal-bg:not([data-intended-bg]) { background: transparent !important; }`. Если MinimalBackground по какой-то причине оказался на не-минимальной странице, его фоновый цвет принудительно прозрачный. Специфичность (`0,1,1`) выше, чем у scoped `.minimal-bg[data-v-XXX]` (`0,1,0,0`).
+
+Это значит: даже если пользователь открыл страницу с устаревшим JS-бандлом, CSS-страховка не даст MinimalBackground «просвечивать» мимо правильного фона.
+
+1. **`<template>` оборачивает контент в `<DiaryLayout theme-key="<slug>">`** — он подставляет фон и тему. Применяется к ArturMainPage, AzaMainPage, ElMainPage, ZiraelaPage.
 2. **Main-страница содержит `<style scoped>` с `:deep()`** для селекторов, таргетящих элементы внутри дочерних глав (`ArturMainPage.vue`, `AzaMainPage.vue`). Прямые селекторы (`.divider`, `.audio-card`, `header`, `footer`, RouterLink) — без `:deep()`, они таргетят только элементы в шаблоне main-страницы.
 3. **Файлы глав (`ArturChapter*.vue`, `AzaChapter*.vue`)** — **без** `<style>`-блока; только `<template>`. Все стили глав живут в соответствующей main-странице через `:deep()`. Исключение: главы с собственной интерактивной логикой (например, `AzaChapter20` содержит `<AzaAudioCard />`) могут иметь `<script setup lang="ts">` для импорта компонента.
-4. **Шрифты** подключены глобально через `src/assets/styles/fonts.css` (`@font-face`); семейство доступно по CSS-переменной `--font-display`.
+4. **Шрифты** подключаются двумя способами:
+   - Локальные `.ttf`/`.otf` через `@font-face` в `src/assets/styles/fonts.css` (Corinthia, GreatVibes, Agretta, Comforter).
+   - Google Fonts через `<link>` в `index.html` (Cormorant SC, IBM Plex Sans, JetBrains Mono — все с кириллицей, используются в Drow Noir-теме Эла).
+   - Семейство доступно по CSS-переменной `--font-display` (для локальных шрифтов) или напрямую через `font-family` в `<style scoped>`.
 5. **Изображения:** `<img src="/images/<slug>/<file>">` (абсолютные пути от корня сайта).
 6. **Буквица:** `.entry p:first-of-type::first-letter` — крупная, цвет через `var(--drop-cap)`. В `AzaMainPage.vue` это `:deep(.entry p:first-of-type::first-letter)` — drop-cap применяется к первому `<p>` первой главы (как в исходнике).
 7. **Drop-cap и псевдоэлементы:** иллюстрации внутри `.entry` ОБЯЗАНЫ иметь `position: relative; z-index: 1` (см. `assets/styles/diary-effects.css`), иначе их перекроет фоновая текстура листа.
 8. **Имена файлов изображений:** на русском с подчёркиваниями (`01_деревня.jpeg`) или просто числовые (`1.jpg`, `2.png`).
 9. **Параграфы:** `text-align: justify`, `text-indent: 1.5em`.
 10. **Языковая конвенция:** контент полностью на русском. Не переводить без явного запроса.
+
+## Рабочие правила
+
+### Визуальную проверку всегда запрашивать у пользователя
+
+Для любых дизайн-/визуальных задач (стили страниц, темы, layout, цветовые схемы, типографика, эффекты фото):
+
+- ❌ **Не запускать** `npm run dev` в фоне «чтобы посмотреть как выглядит».
+- ❌ **Не использовать** headless-браузер, скриншоты, Playwright/Puppeteer и т.п.
+- ✅ **Делать**: реализовать код → прогнать `npm run type-check` + `npm run build` для технической валидации (TS, баланс тегов, билд проходит) → **остановиться и попросить пользователя открыть страницу в браузере и рассказать, что выглядит правильно, а что нет**.
+- Type-check и build — это **технические** проверки (синтаксис, типы, ассеты). Они не могут подтвердить, что дизайн **выглядит хорошо** — это субъективная оценка, которую делает только пользователь своими глазами.
+- Если пользователь сам попросит скриншот или автоматическую проверку — выполнить.
+
+Это правило действует с 2026-09-20.
+
+### Проверка сделанной работы
+
+- После редактирования Vue-страницы: `npm run type-check` + `npm run build`.
+- Проверка баланса тегов для страниц дневников: подсчёт `<tr>`/`</tr>`, `<td>`/`</td>` через Node-однострочник.
+- **Никогда** не пытаться визуально «оценить» результат — только технические проверки. Визуальную оценку делает пользователь.
 
 ## Команды для запуска
 
@@ -332,13 +387,30 @@ GitHub Pages не умеет в rewrite для SPA history-mode. Использ�
 
 **Структура файла:**
 
-- `<table class="diary-table">` с `<tbody>`, в нём 47 `<tr class="episode">`.
+- `<table class="diary-table">` с `<tbody>`, в нём 48 `<tr class="episode">` (счёт через CSS `counter-increment: episode` на `.episode`).
 - Каждый `<tr>` содержит `<td class="episode-text">` (абзацы) + `<td class="episode-images">` (1+ `<img>`).
-- `<style scoped>` со стилями таблицы, цветом текста `#2a1f14`, и **явным `font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;`** для перебивки глобального Ink Free cursive из `App.vue` (Cyrillic в cursive ломается).
-- **Без `DiaryLayout`-обёртки** — `useTheme("el")` не вызывается, тема-плейсхолдер из `src/themes/el.ts` не применяется к странице.
+- `<style scoped>` со стилями таблицы в стиле **Drow Noir** (тёмно-фиолетовая палитра, clip-path угловые карточки эпизодов, drop-cap через `::first-letter`, нумерация через `::before { content: "◆ NN" }`).
+- **Обернут в `<DiaryLayout theme-key="el">`** — вызывает `useTheme("el")`, рендерит `DrowBackground.vue` (фиолетовый градиент + «звёзды» + SVG-паутина).
+- Тема в `src/themes/el.ts` — полная: палитра 11 цветов (включая `panel: #15101f` для карточки), IBM Plex Sans body, drop-cap `#c8a8ff`, ornament `◆`, `background: "drow"`. Шрифты (Cormorant SC / IBM Plex Sans / JetBrains Mono) подключены через Google Fonts в `index.html`.
+
+**DrowBackground — многослойный атмосферный фон (2026-09-20):**
+
+Занимает весь viewport через `position: fixed; inset: 0; z-index: -10`. Слои (от дальнего к ближнему):
+1. **Градиент** — radial-gradient с фиолетовыми пятнами + linear-gradient от тёмного `#050308` к `#04030a`
+2. **3 слоя звёзд** — мелкие (240px тайл), средние (360px), крупные (480px); каждый слой мерцает с разной скоростью (8s/11s/13s) через `drow-stars-twinkle` keyframe
+3. **9 магических огоньков** — `<span>` с фиолетовым/золотым фоном и `box-shadow` свечением; пульсируют через `drow-firefly-pulse` (7s, разные delay)
+4. **2 слоя тумана** — `radial-gradient` пятна с `filter: blur(40px)`, дрейфуют через `drow-mist-drift`/`drow-mist-drift-alt` (25s/30s)
+5. **Сталактиты** — SVG сверху (180px высота, preserveAspectRatio="none"), фиолетовый градиент
+6. **2 паутины в углах** — SVG в `mix-blend-mode: screen`, видимые узлы-точки на нитях
+7. **Магическая руна** — по центру, opacity 0.15, медленно вращается (60s)
+8. **Виньетка** — `radial-gradient` затемнение по краям
+
+Анимации уважают `prefers-reduced-motion` (отключаются).
 
 **Что НЕ в скоупе (на сейчас):**
-- **Тема Эла** — плейсхолдер (`palette: {}`, `sans-serif`, `background: 'minimal'`, орнаменты пустые). Файл `src/themes/el.ts` оставлен минимально валидным, чтобы `Record<ThemeKey, Theme>` в `themes/index.ts` типизировался. При редизайне — заменить содержимое in-place.
+- **Тема Эла — DONE (2026-09-20).** Реализована как «Drow Noir»: фиолетово-индиго палитра, угловые карточки эпизодов через clip-path, drop-cap `Cormorant SC`, моноширинная нумерация `JetBrains Mono`, фиолетовое свечение картинок через `mix-blend-mode: screen`. Подробности — в разделе «Персонажи и состояние дневников» выше.
+
+**⚠ Урок — обязательно устанавливать `background` в теме.** 2026-09-20 при первой реализации Drow Noir забыл поменять `background: "minimal"` → `"drow"` в `themes/el.ts`. Результат: DrowBackground не рендерился, вместо него работал `<MinimalBackground v-else-if="showMinimal">` со светлым `#f5f0e8`. Симптом: карточка дневника с фиолетовой рамкой сидит внутри светлой области (MinimalBackground), а тёмный body и DrowBackground не видны. Правило: при изменении темы (палитра, шрифт, фон) **всегда** проверять, что поле `background` указывает на новый `BackgroundKind`.
 - Lazy-загрузка — не нужна, пользователь читает всё подряд.
 - ZiraelaPage — пока не тронут (917 строк, ниже порога).
 

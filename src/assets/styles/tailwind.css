@@ -2,6 +2,74 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  /* === Keyframes для анимированных фонов (DrowBackground) === */
+
+  @keyframes drow-stars-twinkle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes drow-firefly-pulse {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+  }
+
+  @keyframes drow-mist-drift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(3%, -2%) scale(1.05);
+    }
+    66% {
+      transform: translate(-2%, 1%) scale(0.97);
+    }
+  }
+
+  @keyframes drow-mist-drift-alt {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(-4%, 3%) scale(1.08);
+    }
+  }
+
+  @keyframes drow-rune-spin {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  /* Уважаем prefers-reduced-motion — отключаем анимации для тех, кто их выключил */
+  @media (prefers-reduced-motion: reduce) {
+    .drow-bg__stars,
+    .drow-bg__firefly,
+    .drow-bg__mist,
+    .drow-bg__rune {
+      animation: none !important;
+    }
+  }
+}
+
 @layer components {
   /* Все diary-page-* имеют формат A4 (~794px ≈ 210mm при 96dpi),
      центрированы на экране — текст читается как страница хроники,
@@ -29,12 +97,16 @@
 
   .diary-page-el {
     @apply mx-auto px-8 py-12;
-    max-width: 794px; /* A4 */
-    background-color: #2a1f14;
-    color: #f4e8d0;
+    max-width: 900px;
+    /* Карточка чуть светлее body — читается как «лист» поверх «стены подземья» */
+    background-color: var(--color-panel, #15101f);
+    color: #e8e0ff;
+    border: 1px solid rgba(155, 92, 255, 0.18);
     box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.1),
-      0 8px 40px rgba(0, 0, 0, 0.3);
+      0 0 0 1px rgba(155, 92, 255, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 8px 48px rgba(94, 58, 168, 0.2),
+      inset 0 0 60px rgba(8, 7, 13, 0.5);
     border-radius: 2px;
     min-height: calc(100vh - 4rem);
   }
@@ -55,5 +127,19 @@
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
     border-radius: 2px;
     min-height: calc(100vh - 4rem);
+  }
+}
+
+/* === Страховка от фонового «просвечивания» (наблюдение 2026-09-20) ===
+   Если по какой-то причине (HMR-кеш, устаревший бандл, баг в импортах)
+   MinimalBackground отрендерился на странице с НЕ-минимальной темой,
+   его светлый #f5f0e8 не должен перекрывать тёмный body.
+   DiaryLayout.vue ставит data-intended-bg на «правильный» фоновый компонент;
+   если у MinimalBackground этот атрибут ОТСУТСТВУЕТ — значит он тут лишний,
+   и его светлый фон должен быть прозрачным.
+   Специфичность глобального правила выше, чем scoped .minimal-bg[data-v-XXX]. */
+@layer base {
+  .minimal-bg:not([data-intended-bg]) {
+    background: transparent !important;
   }
 }

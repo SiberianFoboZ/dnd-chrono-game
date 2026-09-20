@@ -12,7 +12,8 @@ export type BackgroundKind =
   | "gothic"
   | "book"
   | "forest"
-  | "minimal";
+  | "minimal"
+  | "drow";
 
 export interface Theme {
   palette: Record<string, string>;
