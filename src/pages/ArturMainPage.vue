@@ -32,6 +32,15 @@ import ArturChapter27 from "./main/artur/ArturChapter27.vue";
 import ArturChapter28 from "./main/artur/ArturChapter28.vue";
 import ArturChapter29 from "./main/artur/ArturChapter29.vue";
 import ArturChapter30 from "./main/artur/ArturChapter30.vue";
+import ArturChapter31 from "./main/artur/ArturChapter31.vue";
+import ArturChapter32 from "./main/artur/ArturChapter32.vue";
+import ArturChapter33 from "./main/artur/ArturChapter33.vue";
+import ArturChapter34 from "./main/artur/ArturChapter34.vue";
+import ArturChapter35 from "./main/artur/ArturChapter35.vue";
+import ArturChapter36 from "./main/artur/ArturChapter36.vue";
+import ArturChapter37 from "./main/artur/ArturChapter37.vue";
+import ArturChapter38 from "./main/artur/ArturChapter38.vue";
+import ArturChapter39 from "./main/artur/ArturChapter39.vue";
 </script>
 
 <template>
@@ -67,6 +76,15 @@ import ArturChapter30 from "./main/artur/ArturChapter30.vue";
       <ArturChapter28 />
       <ArturChapter29 />
       <ArturChapter30 />
+      <ArturChapter31 />
+      <ArturChapter32 />
+      <ArturChapter33 />
+      <ArturChapter34 />
+      <ArturChapter35 />
+      <ArturChapter36 />
+      <ArturChapter37 />
+      <ArturChapter38 />
+      <ArturChapter39 />
     </article>
 
     <RouterLink to="/" class="back">← Вернуться к меню</RouterLink>

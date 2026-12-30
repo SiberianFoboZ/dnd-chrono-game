@@ -14,7 +14,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/3.png"
+    src="/images/artur/3.jpg"
     alt="Лестница дома под нашествием скелетов"
     style="--rot: -0.7deg; max-width: 75%"
   />

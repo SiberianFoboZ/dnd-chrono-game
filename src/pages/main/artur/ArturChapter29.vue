@@ -12,7 +12,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/9.png"
+    src="/images/artur/9.jpg"
     alt="Раскрытый дневник Страда"
     style="--rot: 0.2deg; max-width: 70%"
   />

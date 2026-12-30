@@ -27,7 +27,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/4.png"
+    src="/images/artur/4.jpg"
     alt="Руны на полу кузницы"
     style="--rot: 0.3deg; max-width: 75%"
   />
@@ -69,7 +69,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/5.png"
+    src="/images/artur/5.jpg"
     alt="Дюрандаль в горне"
     style="--rot: -0.5deg; max-width: 70%"
   />

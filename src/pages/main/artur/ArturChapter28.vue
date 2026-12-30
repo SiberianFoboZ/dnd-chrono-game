@@ -15,7 +15,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/8.png"
+    src="/images/artur/8.jpg"
     alt="Переулок у церкви"
     style="--rot: -0.8deg; max-width: 75%"
   />

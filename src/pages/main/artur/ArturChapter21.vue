@@ -13,7 +13,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/мост.png"
+    src="/images/artur/мост.jpg"
     alt="Старый мост с горгульями"
     style="--rot: -0.8deg; max-width: 80%"
   />
@@ -33,7 +33,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/рапира ирины.png"
+    src="/images/artur/рапира ирины.jpg"
     alt="Рапира в ледяном гроте"
     style="--rot: 0.4deg; max-width: 65%"
   />
@@ -51,7 +51,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/трещена в мече.png"
+    src="/images/artur/трещена в мече.jpg"
     alt="Меч с глубокой трещиной"
     style="--rot: -0.5deg; max-width: 70%"
   />
@@ -68,7 +68,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/привал.png"
+    src="/images/artur/привал.jpg"
     alt="Привал у костра"
     style="--rot: 0.6deg; max-width: 75%"
   />
@@ -117,7 +117,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/дорога в валаки.png"
+    src="/images/artur/дорога в валаки.jpg"
     alt="Дорога в Валлаки в тумане"
     style="--rot: -0.7deg; max-width: 85%"
   />
@@ -147,7 +147,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/валаки.png"
+    src="/images/artur/валаки.jpg"
     alt="Город Валлаки с частоколом"
     style="--rot: 0.4deg; max-width: 80%"
   />
@@ -171,7 +171,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/таверна.png"
+    src="/images/artur/таверна.jpg"
     alt="Таверна «Синяя Вода»"
     style="--rot: -0.3deg; max-width: 75%"
   />
@@ -222,7 +222,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/церковь.png"
+    src="/images/artur/церковь.jpg"
     alt="Церковь Святого Андреала"
     style="--rot: 0.3deg; max-width: 75%"
   />
@@ -287,7 +287,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/дом бургамистра.png"
+    src="/images/artur/дом бургамистра.jpg"
     alt="Дом бургомистра"
     style="--rot: -0.4deg; max-width: 75%"
   />
@@ -320,7 +320,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/гробы.png"
+    src="/images/artur/гробы.jpg"
     alt="Гробы на чердаке"
     style="--rot: 0.5deg; max-width: 75%"
   />
@@ -338,7 +338,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/возвращенные кости.png"
+    src="/images/artur/возвращенные кости.jpg"
     alt="Возвращённые святые кости"
     style="--rot: 0.2deg; max-width: 70%"
   />
@@ -368,7 +368,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/потеря исмарка.png"
+    src="/images/artur/потеря исмарка.jpg"
     alt="Пустая дорога за воротами"
     style="--rot: -0.6deg; max-width: 80%"
   />
@@ -408,7 +408,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/дом писца.png"
+    src="/images/artur/дом писца.jpg"
     alt="Лавка писца"
     style="--rot: 0.3deg; max-width: 75%"
   />
@@ -429,7 +429,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/кузня.png"
+    src="/images/artur/кузня.jpg"
     alt="Кузница с наковальней"
     style="--rot: -0.4deg; max-width: 75%"
   />

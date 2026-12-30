@@ -18,7 +18,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/7.png"
+    src="/images/artur/7.jpg"
     alt="Церковь Святого Андала"
     style="--rot: 0.3deg; max-width: 75%"
   />

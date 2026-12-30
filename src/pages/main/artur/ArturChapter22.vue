@@ -1,5 +1,5 @@
 <template>
-<div class="page">
+<div class="page" id="dinner-burgomaster">
   <div class="entry">
     <div class="entry-date">— Валлаки. Ужин у бургомистра. —</div>
     <div class="entry-title">Ужин</div>
@@ -29,7 +29,7 @@
   </p>
   <img
     class="diary-image"
-    src="/images/artur/1.png"
+    src="/images/artur/1.jpg"
     alt="Пиршественный зал"
     style="--rot: 0.4deg; max-width: 75%"
   />
